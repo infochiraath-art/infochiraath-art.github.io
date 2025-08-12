@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WhatsApp Group Access</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 300px;
+    }
+    h2 {
+      color: #25D366;
+      margin-bottom: 20px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      box-sizing: border-box;
+    }
+    button {
+      background: #25D366;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      width: 100%;
+      font-weight: bold;
+    }
+    button:hover {
+      background: #128C7E;
+    }
+    #message {
+      margin-top: 15px;
+      min-height: 20px;
+      color: #d32f2f;
+    }
+    .success {
+      color: #388e3c;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Group Access</h2>
+    <input type="text" id="nameInput" placeholder="Enter your full name">
+    <button id="joinBtn">Join Group</button>
+    <div id="message"></div>
+  </div>
+
+  <script>
+    // LIST OF APPROVED NAMES
+    const approvedNames = [
+      "Chiraath Madahapola",
+      "D.M.Sathmina Mihikalpa",
+      "Mamudu Razik",
+      "H.M Eshan Chameesha",
+      "K P K Chandika Akalanka Fernando",
+      "KURUKULASURIYA SHERON FERNANDO",
+      "H.H.sevindu shehan nethsara",
+      "Athauda Arachchige Thanuja Sandaruwan",
+      "D.S.A.Tharusha Navoda",
+      "P. D. Supun chanaka",
+      "B.A.Upeksha Ranuhansi Balasuriya",
+      "Dinai Shyavin Jayawardana",
+      "Gyarhra Kaushika Ranasighna",
+      "Sewmina prasad kumara hettige",
+      "K N chanaka perera",
+      "A.D.Bineth Anujaya",
+      "Warnakulasooriya susith Rjitha Fernando",
+      "Metuka Sadanu Rajakaruna",
+      "Dulitha Heshan Fernando"
+    ];
+
+    // YOUR WHATSAPP GROUP LINK (already encoded)
+    const encodedLink = "aHR0cHM6Ly9jaGF0LndoYXRzYXBwLmNvbS9DaFBiZ2hrbEhsNEROYnpDa0F6TlQ3";
+
+    // Get elements
+    const nameInput = document.getElementById('nameInput');
+    const joinBtn = document.getElementById('joinBtn');
+    const message = document.getElementById('message');
+
+    // Handle join button click
+    joinBtn.addEventListener('click', checkAccess);
+
+    // Also allow Enter key
+    nameInput.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') checkAccess();
+    });
+
+    function checkAccess() {
+      const inputName = nameInput.value.trim();
+      message.textContent = '';
+      
+      if (!inputName) {
+        message.textContent = 'Please enter your name';
+        return;
+      }
+
+      // Case-insensitive check
+      const isApproved = approvedNames.some(
+        name => name.toLowerCase() === inputName.toLowerCase()
+      );
+
+      if (isApproved) {
+        message.textContent = 'Access granted! Redirecting...';
+        message.classList.add('success');
+        message.classList.remove('error');
+        
+        // Decode and redirect after 1 second
+        setTimeout(() => {
+          window.location.href = atob(encodedLink); // This decodes to your WhatsApp link
+        }, 1000);
+      } else {
+        message.textContent = 'Name not found in approved list';
+        message.classList.add('error');
+        message.classList.remove('success');
+      }
+    }
+  </script>
+</body>
+</html>
